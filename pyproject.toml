@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "py-dev-comm"
+version = "0.1.0"
+description = "Universal serial device control library"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pyserial>=3.5"]
+optional-dependencies = { yaml = ["PyYAML>=6.0"] }
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["py_dev_comm*"]
