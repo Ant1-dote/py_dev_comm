@@ -140,3 +140,9 @@ assert device.read_temperature() == 21.9
 ```bash
 .\.venv\Scripts\python.exe -m unittest
 ```
+
+## 测试
+
+```bash
+python tests/test_new_modules.py
+```

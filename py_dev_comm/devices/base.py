@@ -164,6 +164,22 @@ class BaseDevice(ABC):
             raise last_error
         raise DeviceCommError("命令执行失败")
 
+    def call(self, command: str, *args: Any, **kwargs: Any) -> Any:
+        """统一命令调用 API：device.call('set_temp', 60)。"""
+        if args:
+            kwargs["value"] = args[0]
+        return self.execute(command, **kwargs)
+
+    def __getattr__(self, name: str) -> Any:
+        if name.startswith("_"):
+            raise AttributeError(name)
+        specs = getattr(self, "_command_specs", None)
+        if specs is not None and name in specs:
+            def method(**kw: Any) -> Any:
+                return self.execute(name, **kw)
+            return method
+        raise AttributeError(f"'{type(self).__name__}' has no command '{name}'")
+
     def _send(self, request: bytes, *, response_size: int | None = None) -> bytes:
         """发送原始协议帧并读取响应。"""
 
